@@ -1,14 +1,27 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Navbar from "@/components/Navbar";
+import ScrollProgress from "@/components/ScrollProgress";
+import HeroSection from "@/components/HeroSection";
+import MissionSection from "@/components/MissionSection";
+import BeliefSection from "@/components/BeliefSection";
+import CommitmentSection from "@/components/CommitmentSection";
+import ImpactSection from "@/components/ImpactSection";
+import MethodSection from "@/components/MethodSection";
+import DonateSection from "@/components/DonateSection";
+import Footer from "@/components/Footer";
 
-const Index = () => {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
-  );
-};
+const Index = () => (
+  <div className="min-h-screen bg-background">
+    <ScrollProgress />
+    <Navbar />
+    <HeroSection />
+    <MissionSection />
+    <BeliefSection />
+    <CommitmentSection />
+    <ImpactSection />
+    <MethodSection />
+    <DonateSection />
+    <Footer />
+  </div>
+);
 
 export default Index;
