@@ -44,7 +44,7 @@ const HeroSection = () => (
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.3 }}
-        className="text-5xl md:text-7xl font-extrabold tracking-tight text-foreground mb-4"
+        className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-foreground mb-4"
       >
         SAPLING{" "}
         <span className="text-gradient-primary">Foundation</span>
@@ -54,7 +54,7 @@ const HeroSection = () => (
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.5 }}
-        className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 font-light leading-relaxed"
+        className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 sm:mb-10 font-light leading-relaxed px-2"
       >
         Sustainable Action for Poverty, Learning, Inclusion, Nature, and Growth
       </motion.p>

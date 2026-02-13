@@ -7,6 +7,7 @@ import CommitmentSection from "@/components/CommitmentSection";
 import ImpactSection from "@/components/ImpactSection";
 import MethodSection from "@/components/MethodSection";
 import DonateSection from "@/components/DonateSection";
+import GallerySection from "@/components/GallerySection";
 import Footer from "@/components/Footer";
 
 const Index = () => (
@@ -19,6 +20,7 @@ const Index = () => (
     <CommitmentSection />
     <ImpactSection />
     <MethodSection />
+    <GallerySection />
     <DonateSection />
     <Footer />
   </div>

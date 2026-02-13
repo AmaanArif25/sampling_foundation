@@ -9,6 +9,7 @@ const navItems = [
   { label: "Focus Areas", href: "#focus" },
   { label: "Impact", href: "#impact" },
   { label: "Our Method", href: "#method" },
+  { label: "Gallery", href: "#gallery" },
 ];
 
 const Navbar = () => {

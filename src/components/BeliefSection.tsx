@@ -27,7 +27,7 @@ const BeliefSection = () => (
         </p>
       </AnimatedSection>
 
-      <div className="flex flex-wrap justify-center gap-4 md:gap-6">
+      <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-3 md:gap-4">
         {letters.map((item, i) => (
           <motion.div
             key={item.letter}
@@ -36,7 +36,7 @@ const BeliefSection = () => (
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: i * 0.1, ease: "easeOut" }}
             whileHover={{ scale: 1.08, y: -4 }}
-            className="flex flex-col items-center gap-3 p-6 rounded-2xl bg-card card-shadow hover:card-shadow-hover transition-shadow duration-300 w-32 md:w-36"
+            className="flex flex-col items-center gap-2 sm:gap-3 p-4 sm:p-6 rounded-2xl bg-card card-shadow hover:card-shadow-hover transition-shadow duration-300"
           >
             <div
               className={`w-12 h-12 rounded-xl ${item.color} flex items-center justify-center`}
