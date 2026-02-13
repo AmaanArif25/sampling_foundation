@@ -97,7 +97,7 @@ function Counter({
       <div className="w-16 h-16 rounded-2xl bg-primary-foreground/10 flex items-center justify-center">
         <metric.icon className="w-7 h-7" />
       </div>
-      <p className="text-5xl font-extrabold tabular-nums">{count}+</p>
+      <p className="text-3xl sm:text-4xl md:text-5xl font-extrabold tabular-nums">{count}+</p>
       <p className="text-sm font-medium text-primary-foreground/70">{metric.label}</p>
     </motion.div>
   );
