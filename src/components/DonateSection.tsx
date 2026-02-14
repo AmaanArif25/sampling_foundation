@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import AnimatedSection from "./AnimatedSection";
 import { Heart, Mail, Phone } from "lucide-react";
+import qrCode from "@/assets/qr-code.jpeg";
 
 const DonateSection = () => (
   <section id="donate" className="section-padding bg-secondary/20">
-    <div className="max-w-4xl mx-auto text-center">
+    <div className="max-w-5xl mx-auto text-center">
       <AnimatedSection>
         <motion.div
           className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-secondary/40 mb-6"
@@ -21,6 +22,27 @@ const DonateSection = () => (
           Your generosity helps us empower communities, educate children, and build
           a sustainable future for all. Every contribution makes a difference.
         </p>
+
+        {/* QR Code */}
+        <motion.div
+          initial={{ rotateY: 90, opacity: 0 }}
+          whileInView={{ rotateY: 0, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="mx-auto mb-10 w-48 h-48 sm:w-56 sm:h-56 relative"
+        >
+          <motion.div
+            className="absolute -inset-2 rounded-2xl border-2 border-primary/40"
+            animate={{ scale: [1, 1.05, 1], opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <img
+            src={qrCode}
+            alt="Scan QR code to donate to SAPLING Foundation"
+            className="w-full h-full rounded-xl object-cover shadow-lg"
+          />
+        </motion.div>
+        <p className="text-sm text-muted-foreground mb-10">Scan QR code to donate instantly</p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
           <a

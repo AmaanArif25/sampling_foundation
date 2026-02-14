@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { ChevronDown, Sprout } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
+import saplingLogo from "@/assets/sapling-logo.jpeg";
 
 const HeroSection = () => (
   <section
@@ -35,9 +36,9 @@ const HeroSection = () => (
         initial={{ scale: 0, rotate: -180 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10"
+        className="mb-6 inline-flex items-center justify-center w-24 h-24 rounded-full overflow-hidden bg-background/20 backdrop-blur-sm"
       >
-        <Sprout className="w-8 h-8 text-primary" />
+        <img src={saplingLogo} alt="SAPLING Foundation Logo" className="w-full h-full object-cover" />
       </motion.div>
 
       <motion.h1
@@ -54,15 +55,34 @@ const HeroSection = () => (
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.5 }}
-        className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 sm:mb-10 font-light leading-relaxed px-2"
+        className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-4 font-light leading-relaxed px-2"
       >
         Sustainable Action for Poverty, Learning, Inclusion, Nature, and Growth
+      </motion.p>
+
+      <motion.p
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8, delay: 0.7 }}
+        className="text-lg sm:text-xl md:text-2xl font-bold max-w-2xl mx-auto mb-8 sm:mb-10 px-2"
+      >
+        {"Donate. Inspire. Change Lives.".split("").map((char, i) => (
+          <motion.span
+            key={i}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.8 + i * 0.03 }}
+            className={char === "." ? "text-secondary" : "text-primary"}
+          >
+            {char}
+          </motion.span>
+        ))}
       </motion.p>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.7 }}
+        transition={{ duration: 0.7, delay: 1.2 }}
         className="flex flex-col sm:flex-row items-center justify-center gap-4"
       >
         <a
