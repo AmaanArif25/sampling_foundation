@@ -1,4 +1,4 @@
-import { Sprout } from "lucide-react";
+import saplingLogo from "@/assets/sapling-logo.jpeg";
 
 const Footer = () => (
   <footer className="bg-deep-blue text-primary-foreground">
@@ -7,7 +7,7 @@ const Footer = () => (
         {/* About */}
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <Sprout className="w-6 h-6" />
+            <img src={saplingLogo} alt="SAPLING Logo" className="w-8 h-8 rounded-full object-cover" />
             <span className="text-lg font-bold tracking-tight">SAPLING</span>
           </div>
           <p className="text-sm text-primary-foreground/60 leading-relaxed">

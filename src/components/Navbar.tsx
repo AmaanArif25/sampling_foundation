@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sprout } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import saplingLogo from "@/assets/sapling-logo.jpeg";
 
 const navItems = [
   { label: "Home", href: "#home" },
@@ -36,7 +37,7 @@ const Navbar = () => {
       >
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16 md:h-20">
           <a href="#home" className="flex items-center gap-2 group">
-            <Sprout className="w-7 h-7 text-primary transition-transform duration-300 group-hover:scale-110" />
+            <img src={saplingLogo} alt="SAPLING Foundation Logo" className="w-10 h-10 rounded-full object-cover transition-transform duration-300 group-hover:scale-110" />
             <span className="text-xl font-bold text-primary tracking-tight">
               SAPLING
             </span>
