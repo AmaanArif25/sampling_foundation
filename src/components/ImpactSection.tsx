@@ -1,7 +1,7 @@
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 
-function useCounter(end: number, inView: boolean, duration = 2000) {
+function useCounter(end: number, inView: boolean, duration = 2200) {
   const [count, setCount] = useState(0);
   useEffect(() => {
     if (!inView) return;
@@ -27,101 +27,184 @@ const metrics = [
     value: 150,
     suffix: "+",
     note: "Across multiple states",
-    symbol: "◈",
+    index: 0,
   },
   {
     label: "Skill Programs",
     value: 85,
     suffix: "+",
     note: "Vocational & digital training",
-    symbol: "◉",
+    index: 1,
   },
   {
     label: "Learning Initiatives",
     value: 200,
     suffix: "+",
     note: "Educational interventions",
-    symbol: "◎",
+    index: 2,
   },
 ];
 
 const ImpactSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, { once: true });
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  const y1 = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [-40, 40]);
+  const opacity = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [0, 1, 1, 0]);
 
   return (
     <section
       id="impact"
-      className="section-padding bg-gradient-to-br from-primary to-deep-blue text-primary-foreground overflow-hidden"
+      ref={sectionRef}
+      className="relative py-24 md:py-36 px-4 md:px-8 overflow-hidden"
+      style={{ background: "hsl(var(--foreground))" }}
     >
-      <div ref={ref} className="max-w-5xl mx-auto">
-        {/* Header row */}
+      {/* Animated gradient blobs */}
+      <motion.div
+        className="absolute -top-24 -left-24 w-96 h-96 rounded-full opacity-[0.07] blur-3xl pointer-events-none"
+        animate={{ scale: [1, 1.15, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        style={{ background: "hsl(var(--secondary))", y: y1 }}
+      />
+      <motion.div
+        className="absolute -bottom-24 -right-24 w-80 h-80 rounded-full opacity-[0.08] blur-3xl pointer-events-none"
+        animate={{ scale: [1, 1.2, 1] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        style={{ background: "hsl(var(--primary))", y: y2 }}
+      />
+
+      {/* Subtle grid texture */}
+      <div
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(hsl(var(--background)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--background)) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+      />
+
+      <motion.div style={{ opacity }} className="relative max-w-5xl mx-auto">
+        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
           >
-            <p className="text-xs font-semibold uppercase tracking-widest mb-3 text-primary-foreground/50">
+            <p className="text-xs font-semibold uppercase tracking-widest mb-3"
+              style={{ color: "hsl(var(--background) / 0.4)" }}>
               Our Impact
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold leading-tight">
+            <h2 className="text-3xl md:text-5xl font-extrabold leading-tight"
+              style={{ color: "hsl(var(--background))" }}>
               Transforming Lives<br />
-              <span className="text-secondary">Across Communities</span>
+              <span style={{ color: "hsl(var(--secondary))" }}>Across Communities</span>
             </h2>
           </motion.div>
           <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-primary-foreground/50 max-w-xs text-sm leading-relaxed md:text-right"
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="max-w-xs text-sm leading-relaxed md:text-right"
+            style={{ color: "hsl(var(--background) / 0.45)" }}
           >
             Our programs are creating measurable change in the lives of thousands.
           </motion.p>
         </div>
 
-        {/* Divider */}
-        <div className="h-px bg-primary-foreground/10 mb-16" />
+        {/* Thin rule */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="origin-left h-px mb-16"
+          style={{ background: "hsl(var(--background) / 0.1)" }}
+        />
 
         {/* Metrics */}
-        <div className="grid md:grid-cols-3 gap-0 divide-y md:divide-y-0 md:divide-x divide-primary-foreground/10">
-          {metrics.map((m, i) => (
-            <Counter key={m.label} metric={m} index={i} inView={inView} />
+        <div className="grid md:grid-cols-3 gap-0">
+          {metrics.map((m) => (
+            <Counter key={m.label} metric={m} inView={inView} />
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
 
 function Counter({
   metric,
-  index,
   inView,
 }: {
   metric: (typeof metrics)[number];
-  index: number;
   inView: boolean;
 }) {
   const count = useCounter(metric.value, inView);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.15 }}
-      className="flex flex-col gap-3 px-0 md:px-10 py-8 md:py-0 first:pl-0 last:pr-0"
+      transition={{ delay: metric.index * 0.18, duration: 0.7 }}
+      className="group relative flex flex-col gap-4 px-0 md:px-10 py-10 md:py-0
+        first:pl-0 last:pr-0
+        border-b md:border-b-0 md:border-r last:border-0"
+      style={{ borderColor: "hsl(var(--background) / 0.08)" }}
     >
-      <span className="text-2xl text-secondary/60 font-light">{metric.symbol}</span>
-      <p className="text-5xl sm:text-6xl font-extrabold tabular-nums tracking-tight leading-none">
+      {/* Hover glow */}
+      <motion.div
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-500 pointer-events-none"
+        style={{ background: "radial-gradient(ellipse at center, hsl(var(--secondary) / 0.06) 0%, transparent 70%)" }}
+      />
+
+      {/* Number */}
+      <motion.p
+        className="text-6xl sm:text-7xl md:text-8xl font-black tabular-nums tracking-tight leading-none"
+        style={{ color: "hsl(var(--background))" }}
+      >
         {count}
-        <span className="text-secondary">{metric.suffix}</span>
-      </p>
+        <motion.span
+          animate={{ opacity: [0.6, 1, 0.6] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          style={{ color: "hsl(var(--secondary))" }}
+        >
+          {metric.suffix}
+        </motion.span>
+      </motion.p>
+
+      {/* Label */}
       <div>
-        <p className="text-base font-semibold text-primary-foreground/90">{metric.label}</p>
-        <p className="text-xs text-primary-foreground/40 mt-0.5">{metric.note}</p>
+        <p className="text-sm font-bold tracking-wide"
+          style={{ color: "hsl(var(--background) / 0.85)" }}>
+          {metric.label}
+        </p>
+        <p className="text-xs mt-1"
+          style={{ color: "hsl(var(--background) / 0.35)" }}>
+          {metric.note}
+        </p>
+      </div>
+
+      {/* Animated progress bar */}
+      <div className="h-px w-full overflow-hidden rounded-full"
+        style={{ background: "hsl(var(--background) / 0.08)" }}>
+        <motion.div
+          className="h-full rounded-full"
+          style={{ background: "hsl(var(--secondary))" }}
+          initial={{ width: "0%" }}
+          whileInView={{ width: `${(metric.value / 250) * 100}%` }}
+          viewport={{ once: true }}
+          transition={{ duration: 2, delay: metric.index * 0.18 + 0.3, ease: "easeOut" }}
+        />
       </div>
     </motion.div>
   );
