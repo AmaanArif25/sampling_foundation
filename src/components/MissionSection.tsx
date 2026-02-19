@@ -15,32 +15,30 @@ const MissionSection = () => (
             Nurturing Change,{" "}
             <span className="text-gradient-primary">One Step at a Time</span>
           </h2>
-          <p className="text-muted-foreground leading-relaxed mb-10 text-sm">
+          <p className="text-muted-foreground leading-relaxed mb-8">
             SAPLING Foundation is dedicated to creating sustainable social impact
             through a holistic approach to community development. We believe that
             lasting change comes from empowering individuals and communities at
             the grassroots level, addressing the interconnected challenges of
             poverty, education, health, and environmental sustainability.
           </p>
-
-          {/* Editorial info rows — no card boxes */}
-          <div className="flex flex-col gap-0 divide-y divide-border">
-            <div className="flex items-center gap-4 py-4">
-              <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-lg bg-muted">
-                <User className="w-4 h-4 text-primary" />
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-light-yellow flex items-center justify-center">
+                <User className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-widest">Founded by</p>
-                <p className="text-sm font-semibold text-foreground mt-0.5">Pawankumar Rai</p>
+                <p className="text-sm font-semibold text-foreground">Founded by</p>
+                <p className="text-sm text-muted-foreground">Pawankumar Rai</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 py-4">
-              <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-lg bg-muted">
-                <CalendarDays className="w-4 h-4 text-primary" />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-light-yellow flex items-center justify-center">
+                <CalendarDays className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-widest">Registration</p>
-                <p className="text-sm font-semibold text-foreground mt-0.5">Committed to transparency & integrity</p>
+                <p className="text-sm font-semibold text-foreground">Registered Organization</p>
+                <p className="text-sm text-muted-foreground">Committed to transparency & integrity</p>
               </div>
             </div>
           </div>
