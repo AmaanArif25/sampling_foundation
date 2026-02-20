@@ -39,38 +39,15 @@ const DonateSection = () => (
             </a>
           </div>
 
-          <div className="flex flex-col gap-5">
-            {/* Email */}
-            <motion.a
-              href="mailto:contact@saplingfoundation.org"
-              whileHover={{ x: 4 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="group flex flex-col gap-1 cursor-pointer w-fit"
-            >
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground/60 font-semibold group-hover:text-primary transition-colors duration-300">
-                Email us
-              </span>
-              <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                contact@saplingfoundation.org
-              </span>
-              <span className="block h-px w-0 group-hover:w-full bg-primary transition-all duration-500 ease-out" />
-            </motion.a>
-
-            {/* Phone */}
-            <motion.a
-              href="tel:+919876543210"
-              whileHover={{ x: 4 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="group flex flex-col gap-1 cursor-pointer w-fit"
-            >
-              <span className="text-[10px] uppercase tracking-widest text-muted-foreground/60 font-semibold group-hover:text-primary transition-colors duration-300">
-                Call us
-              </span>
-              <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                +91 98765 43210
-              </span>
-              <span className="block h-px w-0 group-hover:w-full bg-primary transition-all duration-500 ease-out" />
-            </motion.a>
+          <div className="flex flex-col gap-2.5 text-sm text-muted-foreground">
+            <div className="flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0" />
+              <span>contact@saplingfoundation.org</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0" />
+              <span>+91 98765 43210</span>
+            </div>
           </div>
         </AnimatedSection>
 
