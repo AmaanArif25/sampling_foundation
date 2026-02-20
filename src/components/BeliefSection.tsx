@@ -96,7 +96,7 @@ const BeliefSection = () => {
                   </p>
                 </div>
 
-                {/* Index number — far right */}
+                {/* Index number far right */}
                 <div className="shrink-0 self-center">
                   <span className="text-[10px] font-mono text-muted-foreground/40 group-hover:text-primary/50 transition-colors duration-300 tabular-nums">
                     {String(item.index + 1).padStart(2, "0")}

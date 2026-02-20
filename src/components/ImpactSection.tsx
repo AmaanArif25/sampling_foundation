@@ -60,7 +60,7 @@ const ImpactSection = () => {
     <section
       id="impact"
       ref={sectionRef}
-      className="relative section-padding overflow-hidden bg-foreground text-background"
+      className="relative section-padding overflow-hidden bg-[#0066cc] text-white"
     >
       {/* Subtle moving grain texture overlay */}
       <motion.div
@@ -84,13 +84,13 @@ const ImpactSection = () => {
           >
             <div className="flex items-center gap-3 mb-5">
               <div className="w-6 h-px bg-primary" />
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+              <p className="text-xs font-semibold uppercase tracking-widest text-white">
                 Our Impact
               </p>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold leading-tight text-background">
+            <h2 className="text-3xl md:text-4xl font-bold leading-tight text-white">
               Transforming Lives<br />
-              <span className="text-secondary">Across Communities</span>
+              <span className="text-yellow-300">Across Communities</span>
             </h2>
           </motion.div>
 
@@ -99,14 +99,14 @@ const ImpactSection = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.25, duration: 0.6 }}
-            className="text-background/40 max-w-xs text-sm leading-relaxed md:text-right"
+            className="text-white/80 max-w-xs text-sm leading-relaxed md:text-right"
           >
             Our programs are creating measurable change in the lives of thousands.
           </motion.p>
         </div>
 
-        {/* Metrics — stacked horizontal rows */}
-        <div ref={ref} className="flex flex-col divide-y divide-background/10">
+        {/* Metrics stacked horizontal rows */}
+        <div ref={ref} className="flex flex-col divide-y divide-white/10">
           {metrics.map((m) => (
             <MetricRow key={m.label} metric={m} inView={inView} />
           ))}
@@ -118,7 +118,7 @@ const ImpactSection = () => {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-          className="mt-0 h-px bg-background/10 origin-left"
+          className="mt-0 h-px bg-white/10 origin-left"
         />
       </div>
     </section>
@@ -144,36 +144,36 @@ function MetricRow({
     >
       {/* Hover sweep */}
       <motion.div
-        className="absolute inset-0 bg-background/[0.04] origin-left pointer-events-none"
+        className="absolute inset-0 bg-white/[0.04] origin-left pointer-events-none"
         initial={{ scaleX: 0 }}
         whileHover={{ scaleX: 1 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
       />
 
-      {/* Left — index + label */}
+      {/* Left index + label */}
       <div className="flex items-center gap-6 md:gap-10 min-w-0">
-        <span className="text-[10px] font-mono text-background/20 group-hover:text-primary/60 transition-colors duration-300 tabular-nums w-5 shrink-0">
+        <span className="text-[10px] font-mono text-white/30 group-hover:text-yellow-300/60 transition-colors duration-300 tabular-nums w-5 shrink-0">
           {String(metric.index + 1).padStart(2, "0")}
         </span>
         <div>
-          <p className="text-base font-semibold text-background/90 group-hover:text-background transition-colors duration-300 tracking-wide">
+          <p className="text-base font-semibold text-white/90 group-hover:text-white transition-colors duration-300 tracking-wide">
             {metric.label}
           </p>
-          <p className="text-xs text-background/35 mt-0.5 group-hover:text-background/50 transition-colors duration-300">
+          <p className="text-xs text-white/40 mt-0.5 group-hover:text-white/60 transition-colors duration-300">
             {metric.note}
           </p>
         </div>
       </div>
 
-      {/* Right — animated number */}
+      {/* Right animated number */}
       <div className="flex items-baseline gap-1 pl-11 md:pl-0">
         <motion.span
-          className="text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight leading-none text-background"
+          className="text-5xl md:text-6xl font-extrabold tabular-nums tracking-tight leading-none text-white"
           key={inView ? "counting" : "idle"}
         >
           {count}
         </motion.span>
-        <span className="text-3xl md:text-4xl font-extrabold text-secondary leading-none">
+        <span className="text-3xl md:text-4xl font-extrabold text-yellow-300 leading-none">
           {metric.suffix}
         </span>
       </div>

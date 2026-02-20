@@ -17,13 +17,9 @@ const MissionSection = () => (
           </h2>
           <p className="text-muted-foreground leading-relaxed mb-10 text-sm">
             SAPLING Foundation is dedicated to creating sustainable social impact
-            through a holistic approach to community development. We believe that
-            lasting change comes from empowering individuals and communities at
-            the grassroots level, addressing the interconnected challenges of
-            poverty, education, health, and environmental sustainability.
           </p>
 
-          {/* Editorial info rows — no card boxes */}
+          {/* Editorial info rows no card boxes */}
           <div className="flex flex-col gap-0 divide-y divide-border">
             <div className="flex items-center gap-4 py-4">
               <div className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-lg bg-muted">
@@ -31,7 +27,7 @@ const MissionSection = () => (
               </div>
               <div>
                 <p className="text-xs text-muted-foreground uppercase tracking-widest">Founded by</p>
-                <p className="text-sm font-semibold text-foreground mt-0.5">Pawankumar Rai</p>
+                <p className="text-base font-semibold text-foreground">Pawankumar Rai, PhD</p>
               </div>
             </div>
             <div className="flex items-center gap-4 py-4">
@@ -40,7 +36,7 @@ const MissionSection = () => (
               </div>
               <div>
                 <p className="text-xs text-muted-foreground uppercase tracking-widest">Registration</p>
-                <p className="text-sm font-semibold text-foreground mt-0.5">Committed to transparency & integrity</p>
+                <p className="text-sm font-semibold text-foreground mt-0.5">Committed to transparency and integrity</p>
               </div>
             </div>
           </div>
